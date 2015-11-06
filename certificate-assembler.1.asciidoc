@@ -22,4 +22,4 @@ Matthias S. Benkmann, <msb@winterdrache.de>
 
 SEE ALSO
 --------
-**certificate-disassembler**(1)
+**certificate-disassembler**(1), **RFC 5280**, **RFC 5480**, **RFC 4055**

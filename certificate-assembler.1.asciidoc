@@ -1,0 +1,25 @@
+CERTIFICATE-ASSEMBLER(1)
+========================
+
+NAME
+----
+certificate-assembler - Low-level tool for creating X.509 certificates
+
+
+SYNOPSIS
+--------
+*certificate-assembler* ['defs.asn1' '...'] 'inputfile.json'
+
+DESCRIPTION
+-----------
+blablabla.
+blablabla.
+
+AUTHOR
+------
+Matthias S. Benkmann, <msb@winterdrache.de>
+
+
+SEE ALSO
+--------
+**certificate-disassembler**(1)

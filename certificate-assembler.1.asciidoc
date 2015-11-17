@@ -12,8 +12,9 @@ SYNOPSIS
 
 DESCRIPTION
 -----------
-blablabla.
-blablabla.
+*certificate-assembler*(1) takes an input specification 'inputfile.json' in JSON format and produces X.509 certificates and associated files (e.g. cryptographic keys). It is a low-level tool in the sense that the input specification is closely related to the data structure definitions in the relevant RFCs. Field names and other symbolic names are exactly as found in the RFCs and you have full control over data types used. In addition you can define your own variables to avoid repetition and make the input more readable. It is also possible to provide additional definition files 'defs.asn1...' in ASN.1 syntax, e.g. for custom certificate extensions and the data structures and symbolic names from these can be used as if they were directly part of the RFCs. As such *certificate-assembler*(1) is very different from *openssl*(1) which uses its own syntax and names and provides high-level abstractions in some places but requires very low-level specifications in others.
+
+The easiest way to get started with *certificate-assembler*(1) is to use its counterpart *certificate-disassembler*(1) on an existing certificate (e.g. one of those found in '/usr/share/ca-certificates') and to use the output as basis for your own development.
 
 AUTHOR
 ------
@@ -22,4 +23,4 @@ Matthias S. Benkmann, <msb@winterdrache.de>
 
 SEE ALSO
 --------
-**certificate-disassembler**(1), **RFC 5280**, **RFC 5480**, **RFC 4055**
+**certificate-disassembler**(1), **openssl**(1), **RFC 5280**, **RFC 5480**, **RFC 4055**

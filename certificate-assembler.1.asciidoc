@@ -60,6 +60,31 @@ PROGRAMS
 * An 'integer sequence' is a series of at least 3 non-negative integers separated by ".", e.g. "1.2.3". Integer sequence literals are used to write OBJECT IDENTIFIERS and IP addresses.
 * 'Integer' literals are written base-10 and may have any size. It's important to note that outside of programs, i.e. at the JSON level, the valid range for numbers is severely limited. If in doubt, wrap numbers in a program e.g. write "$1234567892345678923456789" instead of naked 1234567892345678923456789.
 
+.*Field references*
+A program may reference other fields from the JSON object it is part of and from surrounding JSON objects if any. A field is referenced simply by writing its name. Fields whose names contain spaces or that look like other program elements (e.g. a field called "10" which looks like an integer) cannot be referenced. If there are multiple fields that with the same name in nested objects, the one closest to the referring program takes precedence. The referenced field values may be complex structures such as arrays or JSON objects. Look at the following example:
+
+....
+{
+  "key": "$'my.key' key()",
+ 
+  "sigAlg": { 
+      "algorithm": "$sha256WithRSAEncryption", 
+      "parameters": null
+  },
+  
+  "tbsCertificate": {
+      "signature": "$sigAlg",
+      ...
+  },
+
+  "signature": "$tbsCertificate TBSCertificate encode(DER) key sigAlg sign()"
+}
+....
+
+The above example has 2 programs called "signature". One in the outer-most JSON object and one in the enclosed "tbsCertificate" object. Both fields reference the field "sigAlg" which for the "signature" within "tbsCertificate" is a field that belongs to an enclosing JSON object. The "sigAlg" field's value is a JSON object that will be pushed onto the stack as a whole.
+
+Note that the "$" character is only used to mark a string as a program. It is not part of a reference as it would be in the case of a shell script. So while "$sigAlg" looks like a variable reference in a shell script, the 2nd "signature" program in the above example illustrates that the actual reference to the sigAlg field does not use a "$".
+
 EXECUTION ORDER
 ---------------
 When *certificate-assembler*(1) processes a JSON object it sorts its field names lexicographically and processes them in ascending order. If a field's value is a program and that program references one or more fields that have not yet been processed, *certificate-assembler*(1) makes an exception to the lexicographic ordering and processes the referenced fields before the program that references them. This means you do not have to worry about dependencies of programs on other fields.

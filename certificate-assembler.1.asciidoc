@@ -85,6 +85,18 @@ The above example has 2 programs called "signature". One in the outer-most JSON 
 
 Note that the "$" character is only used to mark a string as a program. It is not part of a reference as it would be in the case of a shell script. So while "$sigAlg" looks like a variable reference in a shell script, the 2nd "signature" program in the above example illustrates that the actual reference to the sigAlg field does not use a "$".
 
+.*Functions*
+* *encode(DER)*: foo
+* *encode(PEM)*: bar
+* *decode(hex)*: foo
+* *write()*: foo
+* *write(if-missing)*: bar
+* *key()*: foobar
+* *subjectPublicKeyInfo()*: foo
+* *sign()*: foobar
+* *keygen()*: bar
+
+
 EXECUTION ORDER
 ---------------
 When *certificate-assembler*(1) processes a JSON object it sorts its field names lexicographically and processes them in ascending order. If a field's value is a program and that program references one or more fields that have not yet been processed, *certificate-assembler*(1) makes an exception to the lexicographic ordering and processes the referenced fields before the program that references them. This means you do not have to worry about dependencies of programs on other fields.

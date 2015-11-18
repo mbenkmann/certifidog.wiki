@@ -31,7 +31,7 @@ The input file format is JSON, i.e. JavaScript Object Notation. As an extension 
 }
 ....
 
-Neither field names nor structure of the input object have any predefined semantics. *certificate-assembler*(1) parses the JSON object from the input file and scans it recursively for strings that start with "$". These special strings are interpreted as described in the section PROGRAMS below. Everything else contained in the JSON object may serve as data for PROGRAMS but is otherwise ignored by *certificate-assembler*(1). Even though the following example contains a complex structure of nested objects and arrays, the only thing it actually does when passed to *certificate-assembler*(1) is to print "Hello World!\n" to stdout:
+Neither field names nor structure of the input object have any predefined semantics. *certificate-assembler*(1) parses the JSON object from the input file and scans it recursively for strings that start with "$". These special strings are interpreted as described in the section PROGRAMS below. Everything else contained in the JSON object may serve as data for PROGRAMS but is otherwise ignored by *certificate-assembler*(1). Even though the following example contains a complex structure of nested objects and arrays, the only thing it actually does when passed to *certificate-assembler*(1) is to print "Hello World!\n" to stdout. This is caused by the program "$foobar \'/dev/stdout' write()" which uses the field "foobar" to provide the message. Everything else contained in the JSON has no effect.
 
 ....
 {

@@ -61,7 +61,7 @@ PROGRAMS
 * 'Integer' literals are written base-10 and may have any size. It's important to note that outside of programs, i.e. at the JSON level, the valid range for numbers is severely limited. If in doubt, wrap numbers in a program e.g. write "$1234567892345678923456789" instead of naked 1234567892345678923456789.
 
 .*Field references*
-A program may reference other fields from the JSON object it is part of and from surrounding JSON objects if any. A field is referenced simply by writing its name. Fields whose names contain spaces or that look like other program elements (e.g. a field called "10" which looks like an integer) cannot be referenced. If there are multiple fields that with the same name in nested objects, the one closest to the referring program takes precedence. The referenced field values may be complex structures such as arrays or JSON objects. Look at the following example:
+A program may reference other fields from the JSON object it is part of and from surrounding JSON objects if any. A field is referenced simply by writing its name. Fields whose names contain spaces or that look like other program elements (e.g. a field called "10" which looks like an integer or a field called "UTF8String" which looks like the ASN.1 type of that name) cannot be referenced. If there are multiple fields that with the same name in nested objects, the one closest to the referring program takes precedence. The referenced field values may be complex structures such as arrays or JSON objects. Look at the following example:
 
 ....
 {

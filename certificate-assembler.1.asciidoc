@@ -44,6 +44,30 @@ Neither field names nor structure of the input object have any predefined semant
 }
 ....
 
+PROGRAMS
+--------
+
+EXECUTION ORDER
+---------------
+When *certificate-assembler*(1) processes a JSON object it sorts its field names lexicographically and processes them in ascending order. If a field's value is a program and that program references one or more fields that have not yet been processed, *certificate-assembler*(1) makes an exception to the lexicographic ordering and processes the referenced fields before the program that references them. This means you do not have to worry about dependencies of programs on other fields.
+
+However, some ordering requirements do not manifest as field dependencies and cannot be handled automatically by *certificate-assembler*(1). A common case is when one program writes a cryptographic key to a file and another program reads the key from the file. Because the program doing the reading does not reference the field containing the program that writes the file, *certificate-assembler*(1) cannot determine the proper ordering automatically and will apply the default lexicographic ordering. This means that ordering requirements such as this have to be handled explicitly by using field names that sort properly.
+
+It is important to always keep in mind that the ordering of fields within the input file is irrelevant. Both of the following input files produce the same output.
+
+....
+{
+  "10": "$'Hello ' '/dev/stdout' write()",
+  "20": "$'World!\n' '/dev/stdout' write()"
+}
+....
+....
+{
+  "20": "$'World!\n' '/dev/stdout' write()",
+  "10": "$'Hello ' '/dev/stdout' write()"
+}
+....
+
 AUTHOR
 ------
 Matthias S. Benkmann, <msb@winterdrache.de>

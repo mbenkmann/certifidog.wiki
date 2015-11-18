@@ -14,7 +14,35 @@ DESCRIPTION
 -----------
 *certificate-assembler*(1) takes an input specification 'inputfile.json' in JSON format and produces X.509 certificates and associated files (e.g. cryptographic keys). It is a low-level tool in the sense that the input specification is closely related to the data structure definitions in the relevant RFCs. Field names and other symbolic names are exactly as found in the RFCs and you have full control over data types used. In addition you can define your own variables to avoid repetition and make the input more readable. It is also possible to provide additional definition files 'defs.asn1...' in ASN.1 syntax, e.g. for custom certificate extensions and the data structures and symbolic names from these can be used as if they were directly part of the RFCs. As such *certificate-assembler*(1) is very different from *openssl*(1) which uses its own syntax and names and provides high-level abstractions in some places but requires very low-level specifications in others.
 
-The easiest way to get started with *certificate-assembler*(1) is to use its counterpart *certificate-disassembler*(1) on an existing certificate (e.g. one of those found in '/usr/share/ca-certificates') and to use the output as basis for your own development.
+The easiest way to get started with *certificate-assembler*(1) is to use its counterpart *certificate-disassembler*(1) on an existing certificate (e.g. one of those found in '/usr/share/ca-certificates') and to use the output as basis.
+
+INPUT FILE
+----------
+The input file format is JSON, i.e. JavaScript Object Notation. As an extension to JSON, *certificate-assembler*(1) accepts lines that start with the character "#". These lines are ignored and can be used to embed comments in the file. The input file must describe a single object, i.e. after stripping comments the first non-whitespace character has to be "{" and the last "}". The following is an example of an acceptable input file:
+
+....
+#!/usr/bin/certificate-assembler
+# Assuming that the program /usr/bin/certificate-assembler
+# is available, this file can be made executable and be run
+# as a script. It will write "Hello World!\n" to stdout.
+{
+  "message": "Hello World!\n",
+  "program": "$message '/dev/stdout' write()"
+}
+....
+
+Neither field names nor structure of the input object have any predefined semantics. *certificate-assembler*(1) parses the JSON object from the input file and scans it recursively for strings that start with "$". These special strings are interpreted as described in the section PROGRAMS below. Everything else contained in the JSON object may serve as data for PROGRAMS but is otherwise ignored by *certificate-assembler*(1). Even though the following example contains a complex structure of nested objects and arrays, the only thing it actually does when passed to *certificate-assembler*(1) is to print "Hello World!\n" to stdout:
+
+....
+{
+  "this field does": "nothing",
+  "whatever": {
+      "stuff": [1, true, ["$foobar '/dev/stdout' write()"], false, 999],
+      "more": "stuff"
+  },
+  "foobar": "Hello World!\n"
+}
+....
 
 AUTHOR
 ------

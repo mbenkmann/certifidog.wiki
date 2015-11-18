@@ -55,6 +55,11 @@ PROGRAMS
 * A function call executes the respective function which will remove one or more elements from the top of the stack, use them as parameters, do something, and push a result onto the stack.
 * In order to be correct, a program must end with exactly 1 element on the stack.
 
+.*Literals*
+* A 'string' is enclosed in single-quotes \'...'. To embed a single-quote character in a string literal, double it. E.g. \'That''s easy!' 
+* An 'integer sequence' is a series of at least 3 non-negative integers separated by ".", e.g. "1.2.3". Integer sequence literals are used to write OBJECT IDENTIFIERS and IP addresses.
+* 'Integer' literals are written base-10 and may have any size. It's important to note that outside of programs, i.e. at the JSON level, the valid range for numbers is severely limited. If in doubt, wrap numbers in a program e.g. write "$1234567892345678923456789" instead of naked 1234567892345678923456789.
+
 EXECUTION ORDER
 ---------------
 When *certificate-assembler*(1) processes a JSON object it sorts its field names lexicographically and processes them in ascending order. If a field's value is a program and that program references one or more fields that have not yet been processed, *certificate-assembler*(1) makes an exception to the lexicographic ordering and processes the referenced fields before the program that references them. This means you do not have to worry about dependencies of programs on other fields.

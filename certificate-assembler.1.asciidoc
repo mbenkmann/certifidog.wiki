@@ -46,6 +46,14 @@ Neither field names nor structure of the input object have any predefined semant
 
 PROGRAMS
 --------
+.*Overview*
+* All strings whose first character is "$" are executed as programs.
+* A program is a sequence that may contain literals, field references, ASN.1 type names, ASN.1 value names and function calls.
+* The program sequence is executed left to right.
+* Literals, field references and ASN.1 value names cause the respective value to be pushed onto the program stack. The value thus pushed may be a complex structure such as an array or a JSON object.
+* An ASN.1 type name causes the top value on the program stack to be converted to that type.
+* A function call executes the respective function which will remove one or more elements from the top of the stack, use them as parameters, do something, and push a result onto the stack.
+* In order to be correct, a program must end with exactly 1 element on the stack.
 
 EXECUTION ORDER
 ---------------

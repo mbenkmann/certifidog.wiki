@@ -3,7 +3,7 @@ CERTIFICATE-DISASSEMBLER(1)
 
 NAME
 ----
-certificate-disassembler - Analyse X.509 certificates and create source for certificate-assembler
+certificate-disassembler - Analyse X.509 certificate and create source for certificate-assembler
 
 
 SYNOPSIS
@@ -18,7 +18,21 @@ You can pass additional ASN.1 definition files 'defs.asn1' '...' with special HI
 
 HINTS
 -----
-foo
+The X.509 standard allows for extensions that consist of an OBJECT IDENTIFIER identifying the type of extension and an OCTET STRING that contains the DER-encoded data for the extension. All extension data can be represented hex-encoded. However if *certificate-disassembler*(1) knows the underlying definition of an extension it can produce more structured output. A lot of extension definitions are included by default. To inform *certificate-disassembler*(1) of other extensions, pass their ASN.1 definition files as extra arguments. Because *certificate-disassembler*(1) can not figure out on its own, which of the definitions in the provided extra files are extensions and which OBJECT IDENTIFIERS correspond to which type definitions, your ASN.1 files have to include hints in the following form:
+....
+id-Extension-extnValue-my-extension-name OBJECT IDENTIFIER ::= my-extension-oid
+Extension-extnValue-my-extension-name ::= MyExtensionType
+....
+
+* 'my-extension-name' is an arbitrary identifier for your extension that needs to be unique.
+* 'my-extension-oid' is the OBJECT IDENTIFIER stored in the extnID field for the custom extension.
+* 'MyExtensionType' is the name of the type that defines the custom extension's extnValue data.
+
+For example the following hints are hardcoded in *certificate-disassembler*(1) to make it understand the extension extKeyUsage defined in RFC 5280:
+....
+id-Extension-extnValue-extKeyUsage OBJECT IDENTIFIER ::= id-ce-extKeyUsage
+Extension-extnValue-extKeyUsage ::= ExtKeyUsageSyntax
+....
 
 AUTHOR
 ------
